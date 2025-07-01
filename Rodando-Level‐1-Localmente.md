@@ -105,12 +105,11 @@ Abra um **segundo terminal** para a interface do usuário.
     ```
 
 4.  **Crie o arquivo de variáveis de ambiente (`.env`):**
-    * Na pasta raiz do frontend, crie um arquivo chamado `.env`.
-    * Adicione a URL do seu **backend local**. Isso é fundamental para que a interface saiba com qual API se comunicar.
+    * Na pasta raiz do frontend, crie um arquivo chamado `.env` e adicione a ele a URL do **Backend local**.
 
     _Conteúdo do arquivo `.env`:_
     ```env
-    BASE_AWS_URL="[http://127.0.0.1:8001](http://127.0.0.1:8001)"
+    BASE_AWS_URL="http://127.0.0.1:8001"
     ```
 
 5.  **Inicie a aplicação do frontend:**
@@ -122,4 +121,4 @@ Abra um **segundo terminal** para a interface do usuário.
 ---
 
 
-### Com essas etapas, Level 1 já estará pronto para seu uso local.
+**Com essas etapas, Level 1 já estará pronto para seu uso local.**
