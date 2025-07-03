@@ -27,7 +27,7 @@ Antes da execução de fato, garanta que você tenha os seguintes softwares inst
     git clone https://github.com/Marcos-gjr/frontend-level-1.git
     ```
 
-Ao final desses comandos, você terá as duas pastas (`backend-level-1` e `frontend-level-1`) prontas em seu diretório local para iniciar o **Passo 1**.
+Ao final desses comandos, você terá as duas pastas (`backend-level-1` e `frontend-level-1`) prontas localmente para iniciar o **Passo 1**.
 
 ##  Passo 1: Configurar e Rodar o Backend (API)
 
@@ -60,7 +60,7 @@ Abra o **primeiro terminal** para configurar o servidor da API.
 
 4.  **Crie o arquivo de variáveis de ambiente (`.env`):**
     * Na pasta raiz do backend (`backend-level-1`), crie um arquivo chamado `.env`.
-    * Adicione sua chave da API da OpenAI a este arquivo.
+    * Adicione sua chave da API a este arquivo (no caso do projeto Level 1, a API utilizada é a da OpenAI).
 
     _Conteúdo do arquivo `.env`:_
     ```env
@@ -73,6 +73,9 @@ Abra o **primeiro terminal** para configurar o servidor da API.
     python app.py
     ```
 **Com o backend já no ar, mantenha o terminal aberto e rodando e siga ao Passo 2.**
+
+> **Nota:** Caso queira utilizar outra API, altere também as informações contidas nas variáveis CHUNK_MODEL, EMBED_MODEL e CHAT_MODEL em `app.py`
+para definir o modelo exato que deseja utilizar.
 
 ---
 
