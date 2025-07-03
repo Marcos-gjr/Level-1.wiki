@@ -92,21 +92,21 @@ A seleção da stack tecnológica foi guiada pelos princípios de prototipagem m
 
 * **Busca Vetorial: FAISS vs. Alternativas (ChromaDB, Pinecone)**
     * **Escolha:** **FAISS (Facebook AI Similarity Search)**.
-    * **Justificativa:** A biblioteca FAISS é extremamente performática e opera em memória, com a capacidade de persistir o índice em um arquivo local (`.pkl`). Essa abordagem que foca em salvamento local se encaixa perfeitamente com as demandas de baixo custo e aumenta a flexibilidade, permitindo que ele rode sem a dependência de um serviço de banco de dados vetorial externo e possivelmente caro, como o Pinecone.
+    * **Justificativa:** A biblioteca FAISS é extremamente performática e opera em memória, com a capacidade de persistir o índice em um arquivo local (`.pkl`). Essa abordagem que foca em salvamento local se encaixa perfeitamente com as demandas de baixo custo e aumenta a flexibilidade na utilização, permitindo que ele rode sem a dependência de um serviço de banco de dados vetorial externo e possivelmente caro, como o Pinecone.
 
 ### Visão Inicial da Arquitetura
 
-A arquitetura do **Level 1** é baseada em um design desacoplado, dividido em dois serviços principais, sendo eles:
+A arquitetura do **Level 1** é baseada em um modelo de design desacoplado e modularizado, dividido em dois serviços principais, sendo eles:
 
-1.  **Aplicação Frontend (Cliente):** Uma aplicação web desenvolvida em Streamlit, cuja única responsabilidade é fornecer a interface para o usuário. Ela captura as entradas (uploads de documentos e perguntas no chat) e exibe as saídas (respostas e status), comunicando-se com o backend via requisições HTTP.
+1.  **Aplicação Frontend (Cliente):** Uma aplicação web desenvolvida em Streamlit, cuja única responsabilidade é fornecer uma interface intuitiva e simples para o usuário. Ela captura as entradas, como uploads de documentos, links para busca e formulação de documento de contexto e as próprias perguntas no chat e exibe as saídas, como as respostas corretas ao usuário e os status de funcionamento, comunicando-se com o Backend via requisições HTTP.
 
-2.  **API Backend (Servidor):** Um serviço autônomo desenvolvido em Flask que encapsula toda a lógica de negócio e o pipeline de RAG. Ele não possui interface própria e apenas expõe endpoints para serem consumidos pelo frontend. Ele, por sua vez, se comunica com o sistema externo da **OpenAI API** para as tarefas de IA.
+2.  **API Backend (Servidor):** Um serviço autônomo desenvolvido em Flask que encapsula toda a lógica de negócio e o pipeline de RAG. Ele não possui uma interface própria e apenas expõe endpoints para serem consumidos pela aplicação Frontend. Ele se comunica com o sistema externo de LLM (utilizada a OpenAI no desenvolvimento do projeto) para as tarefas de IA.
 
-Essa separação clara de responsabilidades garante a modularidade do sistema, permitindo que o frontend e o backend possam ser desenvolvidos, testados e implantados de forma independente.
+Essa separação clara de responsabilidades garante a modularidade do sistema, permitindo que tanto Frontend quanto Backend possam ser desenvolvidos, testados e implantados de forma independente.
 
 ### Padrões de Arquitetura
 
-* **Arquitetura de Microsserviço:** O backend do **Level 1** foi projetado como um microsserviço único e focado. Ele tem uma responsabilidade clara e bem definida: executar o pipeline de RAG. Esse padrão facilita a manutenção, o deploy e a escalabilidade do serviço de IA de forma independente do restante da aplicação.
+* **Arquitetura de Microsserviço:** O Backend foi projetado como um microserviço único e focado, possuindo responsabilidades claras e bem definidas: executar o pipeline de RAG e registrar perguntas e respostas para evitar mais chamadas ao LLM. Esse padrão facilita a manutenção, deploy e escalabilidade do serviço de IA de forma independente do restante da aplicação.
 
 * **Cache-Aside Pattern:** O sistema implementa o padrão *Cache-Aside* para otimizar o desempenho e reduzir custos. Tanto para os *embeddings* quanto para as respostas do chat, a aplicação primeiro consulta um cache local (`embeddings_cache.pkl`, `chat_cache.pkl`). Se a informação não for encontrada (um *cache miss*), o sistema busca o dado da fonte original (a API da OpenAI), retorna o resultado para o usuário e, em seguida, armazena essa informação no cache para acelerar futuras requisições idênticas.
 
